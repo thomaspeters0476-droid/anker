@@ -20,7 +20,7 @@ Zu Arbeitsgedächtnis und Ablenkung zeigt die ADHS-Forschung: externe Reize und 
 
 **Primärquelle (Arbeitsgedächtnis / ADHD, Review-Richtung):** Martinussen, R., Hayden, J., Hogg-Johnson, S., & Tannock, R. (2005). A meta-analysis of working memory impairments in children with attention-deficit/hyperactivity disorder. *Journal of the American Academy of Child & Adolescent Psychiatry*.  
 https://doi.org/10.1097/01.chi.0000153228.72591.73  
-*(Hinweis: Meta-Analyse bei Kindern; das Muster „begrenzte Kapazität für Offenes“ wird auch bei Erwachsenen klinisch und in Reviews diskutiert.)*
+Die Meta-Analyse fasst Studien mit Kindern zusammen; das Muster begrenzter Kapazität für Offenes wird auch bei Erwachsenen klinisch und in Übersichtsarbeiten diskutiert.
 
 Wichtig: Keine Studie fordert wörtlich „max. 25 Häppchen“. Die Richtung ist: **weniger gleichzeitig sichtbar und greifbar halten.**
 
