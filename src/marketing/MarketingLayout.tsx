@@ -32,6 +32,8 @@ export function MarketingLayout() {
           <Link to="/blog">Blog</Link>
           <Link to="/preise">Preise</Link>
           <Link to="/impressum">Impressum</Link>
+          <Link to="/kontakt">Kontakt</Link>
+          <Link to="/vertraege-kuendigen">Verträge kündigen</Link>
           <Link to="/datenschutz">Datenschutz</Link>
           <Link to="/agb">AGB</Link>
           <Link to="/widerruf">Widerruf</Link>

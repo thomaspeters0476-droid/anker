@@ -88,10 +88,17 @@ function isTrustedStripeUrl(url: string): boolean {
 }
 
 /** Stripe Checkout: 7-Tage-Trial — ohne Zahlungsmittel startet kein Trial. */
+export type CheckoutLegalAck = {
+  agbAccepted: boolean
+  digitalServiceEarlyStart: boolean
+  withdrawalAcknowledged: boolean
+}
+
 export async function startSubscriptionCheckout(opts: {
   product: CheckoutProduct
   interval: CheckoutInterval
   topupCents?: number
+  legalAck?: CheckoutLegalAck
 }): Promise<{ ok: true; url: string } | { ok: false; error: string }> {
   const session = await getSession()
   if (!session?.access_token) {
@@ -108,6 +115,7 @@ export async function startSubscriptionCheckout(opts: {
         product: opts.product,
         interval: opts.interval,
         topupCents: opts.topupCents ?? 0,
+        legalAck: opts.legalAck,
       }),
     })
     const data = (await res.json().catch(() => null)) as {

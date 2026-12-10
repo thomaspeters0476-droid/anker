@@ -224,6 +224,12 @@ export type Prefs = {
    * Default aus — einfache Ansicht: Ablegen, Eingang, Bereit, Holen.
    */
   drawerAdvanced: boolean
+  /**
+   * Freiwillige Einwilligung: Freitexte können Gesundheitsbezug haben (Art. 9 DSGVO).
+   * Ohne Zustimmung: nur lokale Nutzung ohne Sync empfohlen, wenn solche Inhalte vorkommen.
+   */
+  healthRelatedContentConsent: boolean
+  healthRelatedContentConsentAt: string
 }
 
 export type CarryItem = Pick<
@@ -249,6 +255,8 @@ function defaultPrefs(): Prefs {
     drawerAiChopOptIn: false,
     drawerReadyCap: DRAWER_READY_CAP_DEFAULT,
     drawerAdvanced: false,
+    healthRelatedContentConsent: false,
+    healthRelatedContentConsentAt: '',
   }
 }
 
@@ -312,6 +320,11 @@ export function loadPrefs(): Prefs {
         data.drawerReadyCap ?? DRAWER_READY_CAP_DEFAULT,
       ),
       drawerAdvanced: data.drawerAdvanced ?? false,
+      healthRelatedContentConsent: data.healthRelatedContentConsent === true,
+      healthRelatedContentConsentAt:
+        typeof data.healthRelatedContentConsentAt === 'string'
+          ? data.healthRelatedContentConsentAt
+          : '',
     }
   } catch {
     return defaultPrefs()

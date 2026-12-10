@@ -755,6 +755,113 @@
   }
 }
 
+.mkt-form {
+  display: grid;
+  gap: 0.85rem;
+  margin: 1.25rem 0 0;
+}
+
+.mkt-form label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.mkt-form input,
+.mkt-form textarea,
+.mkt-form select {
+  font: inherit;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--mkt-line);
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.mkt-form-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.mkt-form-hint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--mkt-soft);
+  line-height: 1.45;
+}
+
+.mkt-form-check {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  font-weight: 500;
+}
+
+.mkt-form-check input {
+  margin-top: 0.2rem;
+}
+
+.mkt-form-msg {
+  margin: 0.5rem 0 0;
+  line-height: 1.45;
+}
+
+.mkt-form-msg-ok {
+  color: var(--mkt-accent-deep);
+}
+
+.mkt-form-msg-err {
+  color: #8b2e2e;
+}
+
+.mkt-price-kuendigung {
+  margin: 0 0 1.25rem;
+  font-weight: 600;
+}
+
+.mkt-order-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(20, 30, 26, 0.45);
+}
+
+.mkt-order-panel {
+  width: min(28rem, 100%);
+  max-height: min(90vh, 40rem);
+  overflow: auto;
+  padding: 1.25rem 1.35rem;
+  background: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
+.mkt-order-panel h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.mkt-order-list {
+  margin: 0 0 1rem;
+  padding-left: 1.15rem;
+  color: var(--mkt-soft);
+  line-height: 1.5;
+}
+
+.mkt-order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mkt-hero,
   .mkt-section,

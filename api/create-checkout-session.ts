@@ -103,6 +103,27 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   const topupCents = Math.round(Number(req.body?.topupCents ?? 0))
+  const legalAck = req.body?.legalAck as
+    | {
+        agbAccepted?: boolean
+        digitalServiceEarlyStart?: boolean
+        withdrawalAcknowledged?: boolean
+      }
+    | undefined
+  if (
+    checkoutEnabled() &&
+    !preview &&
+    (!legalAck?.agbAccepted ||
+      !legalAck?.digitalServiceEarlyStart ||
+      !legalAck?.withdrawalAcknowledged)
+  ) {
+    return res.status(400).json({
+      ok: false,
+      error: 'legal_ack_required',
+      message:
+        'AGB, Widerruf und vorzeitiger Leistungsbeginn müssen vor Checkout bestätigt werden.',
+    })
+  }
   const origin = siteOrigin()
   const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = [
     { price: priceId, quantity: 1 },
@@ -114,7 +135,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         currency: 'eur',
         unit_amount: topupCents,
         product_data: {
-          name: 'Tagesanker Spendentopf (Unterstützung)',
+          name: 'Freiwillige Zuwendung (optional)',
           metadata: { tagesanker: 'spend_topup' },
         },
       },
@@ -157,7 +178,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       custom_text: {
         submit: {
           message:
-            'Ohne Zahlungsdaten startet kein Trial. 7 Tage testen — erste Abbuchung danach, wenn du nicht vorher kündigst.',
+            'Zahlungspflichtige Bestellung: 7 Tage Trial — erste Abbuchung danach, wenn nicht vorher gekündigt. Preise inkl. USt. AGB/Widerruf hast du auf tagesanker.de bestätigt.',
         },
       },
       metadata: {
@@ -168,6 +189,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         topup_cents: topupCents >= 100 ? String(topupCents) : '0',
         trial_days: String(TRIAL_PERIOD_DAYS),
         require_payment_method: 'true',
+        legal_agb: legalAck?.agbAccepted ? 'true' : 'false',
+        legal_early_start: legalAck?.digitalServiceEarlyStart ? 'true' : 'false',
+        legal_withdrawal_ack: legalAck?.withdrawalAcknowledged ? 'true' : 'false',
       },
       success_url: `${origin}/preise?checkout=success`,
       cancel_url: `${origin}/preise?checkout=cancel`,

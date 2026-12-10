@@ -21,6 +21,16 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://tagesanker.de/kontakt</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.35</priority>
+  </url>
+  <url>
+    <loc>https://tagesanker.de/vertraege-kuendigen</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.35</priority>
+  </url>
+  <url>
     <loc>https://tagesanker.de/impressum</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
