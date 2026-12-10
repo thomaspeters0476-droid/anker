@@ -509,7 +509,14 @@
     "deleteLocalConfirm": "Really clear local data on this device?",
     "deleteBusy": "Deleting…",
     "deleteOk": "Data deleted.",
-    "deleteError": "Deletion failed. Try again later or email info@tagesanker.de."
+    "deleteError": "Deletion failed. Try again later or email info@tagesanker.de.",
+    "healthConsent": {
+      "title": "Health-related content",
+      "hint": "Optional: If you store text about health, diagnosis, or therapy in tasks or notes (GDPR Art. 9), use this separate consent — especially for sync and AI.",
+      "checkbox": "I consent to storing such free text in the app (locally and, if used, encrypted in sync). This is voluntary and can be withdrawn here at any time.",
+      "since": "Consent given on {{date}}.",
+      "policyLink": "Details in the privacy policy"
+    }
   },
   "sync": {
     "title": "Device sync",

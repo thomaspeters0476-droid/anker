@@ -55,6 +55,14 @@ const AgbPage = lazy(() =>
 const WiderrufPage = lazy(() =>
   import('./marketing/LegalPages').then((m) => ({ default: m.WiderrufPage })),
 )
+const KontaktPage = lazy(() =>
+  import('./marketing/PublicForms').then((m) => ({ default: m.KontaktPage })),
+)
+const VertraegeKuendigenPage = lazy(() =>
+  import('./marketing/PublicForms').then((m) => ({
+    default: m.VertraegeKuendigenPage,
+  })),
+)
 const AppEntry = lazy(() => import('./routes/AppEntry'))
 const SchubladeEntry = lazy(() => import('./routes/SchubladeEntry'))
 const NotFoundPage = lazy(() =>
@@ -157,6 +165,8 @@ createRoot(document.getElementById('root')!).render(
               <Route path="datenschutz" element={<DatenschutzPage />} />
               <Route path="agb" element={<AgbPage />} />
               <Route path="widerruf" element={<WiderrufPage />} />
+              <Route path="kontakt" element={<KontaktPage />} />
+              <Route path="vertraege-kuendigen" element={<VertraegeKuendigenPage />} />
             </Route>
             <Route path="app/*" element={<AppEntry />} />
             <Route path="schublade/*" element={<SchubladeEntry />} />

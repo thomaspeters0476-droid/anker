@@ -509,7 +509,14 @@
     "deleteLocalConfirm": "Lokale Daten auf diesem Gerät wirklich löschen?",
     "deleteBusy": "Lösche …",
     "deleteOk": "Daten gelöscht.",
-    "deleteError": "Löschen hat nicht geklappt. Später nochmal oder per E-Mail an info@tagesanker.de."
+    "deleteError": "Löschen hat nicht geklappt. Später nochmal oder per E-Mail an info@tagesanker.de.",
+    "healthConsent": {
+      "title": "Gesundheitsbezogene Inhalte",
+      "hint": "Optional: Wenn du in Aufgaben oder Notizen etwas zu Gesundheit, Diagnose oder Therapie speicherst (Art. 9 DSGVO), brauchst du diese separate Einwilligung — besonders für Sync und KI.",
+      "checkbox": "Ich willige ein, solche Freitexte in der App zu speichern (lokal und ggf. verschlüsselt im Sync). Die Einwilligung ist freiwillig und jederzeit hier widerrufbar.",
+      "since": "Einwilligung erteilt am {{date}}.",
+      "policyLink": "Ausführlich in der Datenschutzerklärung"
+    }
   },
   "sync": {
     "title": "Geräte-Sync",

@@ -28,6 +28,7 @@ import {
   scheduleSaveDrawer,
 } from './persist'
 import type { DrawerState } from './drawer/types'
+import { HealthDataConsent } from './components/HealthDataConsent'
 import { ProductNav } from './components/ProductNav'
 import { PwaGuide } from './components/PwaGuide'
 import { SettingsGear } from './components/SettingsGear'
@@ -625,6 +626,7 @@ export function SchubladeApp() {
                 <summary>{t('drawer.installSummary')}</summary>
                 <PwaGuide product="schublade" compact />
               </details>
+              <HealthDataConsent />
               <details
                 className="settings-section"
                 open={Boolean(syncEmail) || forceOpenSync}

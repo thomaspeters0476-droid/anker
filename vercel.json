@@ -18,6 +18,8 @@
     { "source": "/datenschutz", "destination": "/index.html" },
     { "source": "/agb", "destination": "/index.html" },
     { "source": "/widerruf", "destination": "/index.html" },
+    { "source": "/kontakt", "destination": "/index.html" },
+    { "source": "/vertraege-kuendigen", "destination": "/index.html" },
     { "source": "/app", "destination": "/index.html" },
     { "source": "/app/:path*", "destination": "/index.html" },
     { "source": "/schublade", "destination": "/index.html" },

@@ -20,7 +20,7 @@ function LegalShell({
       <article className="mkt-legal">
         <header className="mkt-page-head">
           <h1>{title}</h1>
-          <p className="mkt-legal-stand">Stand: 2. August 2026</p>
+          <p className="mkt-legal-stand">Stand: 10. Dezember 2026</p>
         </header>
         <div className="mkt-prose mkt-prose-legal">{children}</div>
         <p className="mkt-legal-nav">
@@ -56,6 +56,8 @@ export function ImpressumPage() {
       <p>
         E-Mail:{' '}
         <a href={`mailto:${PROVIDER.email}`}>{PROVIDER.email}</a>
+        <br />
+        <Link to="/kontakt">Kontaktformular</Link>
       </p>
 
       <h2>Umsatzsteuer</h2>
@@ -70,14 +72,14 @@ export function ImpressumPage() {
         {PROVIDER.name}, Anschrift wie oben
       </p>
 
-      <h2>Online-Streitbeilegung</h2>
+      <h2>Verbraucherstreitbeilegung</h2>
       <p>
-        Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:{' '}
-        <a href="https://ec.europa.eu/consumers/odr" rel="noreferrer" target="_blank">
-          https://ec.europa.eu/consumers/odr
-        </a>
-        . Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer
+        Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer
         Verbraucherschlichtungsstelle teilzunehmen.
+      </p>
+      <p>
+        Verträge können ohne Login gekündigt werden:{' '}
+        <Link to="/vertraege-kuendigen">Verträge hier kündigen</Link>.
       </p>
     </LegalShell>
   )
@@ -159,10 +161,29 @@ export function DatenschutzPage() {
         bzw. lit.&nbsp;b DSGVO).
       </p>
 
-      <h3>e) Zahlung, Abo und Kundenportal (Stripe)</h3>
+      <h3 id="kontaktformular">e) Kontaktformular</h3>
       <p>
-        Wenn Sie ein Abo (Tagesanker, Schublade oder Bundle), eine freiwillige Mehrzahlung
-        (Spendentopf) oder ein KI-Paket kaufen bzw. das Kundenportal nutzen, werden Zahlungs- und
+        Über <Link to="/kontakt">/kontakt</Link> können Sie Name, E-Mail-Adresse und Nachricht
+        übermitteln. Wir nutzen diese Daten nur zur Bearbeitung Ihrer Anfrage und speichern sie nicht
+        dauerhaft in einer eigenen Kontaktdatenbank; die Zustellung läuft über unseren
+        E-Mail-Dienstleister (<strong>Resend</strong>). Rechtsgrundlage: Vertragserfüllung bzw.
+        vorvertragliche Maßnahmen und berechtigtes Interesse an der Bearbeitung von Anfragen
+        (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b bzw. lit.&nbsp;f DSGVO).
+      </p>
+
+      <h3 id="kuendigungsformular">f) Kündigungsformular (§ 312k BGB)</h3>
+      <p>
+        Über <Link to="/vertraege-kuendigen">/vertraege-kuendigen</Link> können Sie Verträge ohne
+        Login kündigen (Name, E-Mail, Vertragsangabe, Bestätigung). Die Angaben verarbeiten wir nur
+        zur Bearbeitung der Kündigung und leiten sie per E-Mail an uns weiter. Rechtsgrundlage:
+        Vertragserfüllung und gesetzliche Informationspflichten (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b
+        DSGVO).
+      </p>
+
+      <h3>g) Zahlung, Abo und Kundenportal (Stripe)</h3>
+      <p>
+        Wenn Sie ein Abo (Tagesanker, Schublade oder Bundle), eine optionale freiwillige
+        Einmalzahlung im Checkout oder ein KI-Paket kaufen bzw. das Kundenportal nutzen, werden Zahlungs- und
         Vertragsdaten über den Zahlungsdienstleister <strong>Stripe</strong> verarbeitet (z.&nbsp;B.
         E-Mail, Zahlungsdaten, Rechnungs-/Kundenkennung, Abo-Status). Wir speichern zu Ihrem
         Sync-Konto die für Freischaltung und Abrechnung nötigen Stammdaten (z.&nbsp;B.
@@ -172,7 +193,7 @@ export function DatenschutzPage() {
         Aufbewahrungspflichten (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;c DSGVO), soweit einschlägig.
       </p>
 
-      <h3>f) Optionale KI-Hilfe in der Schublade</h3>
+      <h3>h) Optionale KI-Hilfe in der Schublade</h3>
       <p>
         Wenn Sie die KI-Zerlegung (Häppchen) nutzen, werden die dafür erforderlichen Eingaben
         (z.&nbsp;B. Aufgabentitel und ggf. kurzer Kontext) an unseren KI-Anbieter{' '}
@@ -181,10 +202,36 @@ export function DatenschutzPage() {
         Abo-Guthaben, Nachkauf) speichern wir Guthabenstand und Buchungen an Ihrem Sync-Konto
         (Supabase). Rechtsgrundlage: Vertragserfüllung bzw. Einwilligung durch Nutzung der Funktion
         (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b bzw. lit.&nbsp;a DSGVO). Bitte keine besonders
-        sensiblen Gesundheits- oder Geheimnisdaten in KI-Eingaben eingeben.
+        sensiblen Gesundheits- oder Geheimnisdaten in KI-Eingaben eingeben, wenn Sie keine
+        gesonderte Einwilligung erteilt haben (siehe Abschnitt „Gesundheitsbezogene Inhalte“).
       </p>
 
-      <h2>4. Empfänger / Auftragsverarbeitung</h2>
+      <h2 id="gesundheitsdaten">4. Gesundheitsbezogene Inhalte (Art. 9 DSGVO)</h2>
+      <p>
+        Tagesanker richtet sich auch an Menschen mit ADHS oder ähnlichen Alltagsmustern. In
+        Aufgaben, Geistesblitzen, Schubladen-Inhalten oder Lebensankern können Sie{' '}
+        <strong>freiwillig</strong> Angaben machen, die einen Bezug zu Gesundheit oder Diagnose haben
+        (z.&nbsp;B. Medikamentenzeiten, Therapietermine, Erschöpfung). Solche Inhalte sind
+        besondere Kategorien personenbezogener Daten.
+      </p>
+      <p>
+        <strong>Standard:</strong> Ohne Ihre ausdrückliche Einwilligung in den App-Einstellungen
+        („Gesundheitsbezogene Inhalte“) sollten Sie solche Details nicht eintragen, insbesondere
+        nicht in die KI-Zerlegung oder in den Geräte-Sync.
+      </p>
+      <p>
+        <strong>Mit Einwilligung</strong> (freiwillig, jederzeit in den Einstellungen widerrufbar):
+        Sie dürfen entsprechende Freitexte speichern. Sie werden vorrangig{' '}
+        <strong>lokal</strong> auf Ihrem Gerät gehalten; bei aktivem Sync{' '}
+        <strong>Ende-zu-Ende verschlüsselt</strong> in der Cloud. Wir können den Klartext nicht
+        lesen. Zeitpunkt der Einwilligung wird lokal gespeichert.{' '}
+        <strong>Widerruf:</strong> Checkbox in den Einstellungen deaktivieren; bereits gespeicherte
+        Inhalte löschen Sie in der App bzw. über Kontolöschung. Rechtsgrundlage:
+        Art.&nbsp;9 Abs.&nbsp;2 lit.&nbsp;a DSGVO i.&nbsp;V.&nbsp;m. Art.&nbsp;6 Abs.&nbsp;1
+        lit.&nbsp;a DSGVO.
+      </p>
+
+      <h2>5. Empfänger / Auftragsverarbeitung</h2>
       <ul>
         <li>
           <strong>Vercel Inc.</strong> — Hosting der Website und API (Verarbeitung u.&nbsp;a. in der
@@ -214,7 +261,7 @@ export function DatenschutzPage() {
         EU-Standardvertragsklauseln / Data Privacy Framework, soweit anwendbar).
       </p>
 
-      <h2>5. Speicherdauer</h2>
+      <h2>6. Speicherdauer</h2>
       <p>
         Lokale App-Daten bleiben, bis Sie sie in der App löschen oder den Browser-/App-Speicher
         leeren. Bei aktivem Geräte-Sync bleiben Cloud-Kopien, bis Sie sie löschen bzw. das Konto
@@ -228,7 +275,7 @@ export function DatenschutzPage() {
         nicht anders angegeben.
       </p>
 
-      <h2>6. Ihre Rechte</h2>
+      <h2>7. Ihre Rechte</h2>
       <p>
         Sie haben nach der DSGVO insbesondere Rechte auf Auskunft, Berichtigung, Löschung,
         Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch gegen Verarbeitungen
@@ -264,7 +311,7 @@ export function DatenschutzPage() {
         <a href={`mailto:${PROVIDER.email}`}>{PROVIDER.email}</a>
       </p>
 
-      <h2>7. Sicherheit</h2>
+      <h2>8. Sicherheit</h2>
       <p>
         Die Übertragung erfolgt über HTTPS. Bei aktivem Geräte-Sync werden App-Inhalte zusätzlich
         clientseitig Ende-zu-Ende verschlüsselt, bevor sie den Sync-Dienst erreichen. Zahlungs-,
@@ -274,7 +321,7 @@ export function DatenschutzPage() {
         wichtiger Inhalte selbst durch, soweit Sie das möchten.
       </p>
 
-      <h2>8. Keine medizinische oder therapeutische Leistung</h2>
+      <h2>9. Keine medizinische oder therapeutische Leistung</h2>
       <p>
         Tagesanker und Die Schublade sind digitale Alltagswerkzeuge und ersetzen keine ärztliche,
         psychotherapeutische oder sonstige fachliche Beratung.
@@ -340,9 +387,10 @@ export function AgbPage() {
         (1) Entgeltliche Abos und Einmalkäufe (z.&nbsp;B. KI-Pakete) werden über den Bestellprozess
         (Checkout über Stripe) geschlossen. Voraussetzung ist in der Regel eine Sync-Anmeldung, damit
         der Kauf dem Konto zugeordnet werden kann. Der Vertrag kommt zustande, indem die
-        Nutzerin/der Nutzer den Bestellprozess durchläuft, diese AGB sowie die Widerrufsbelehrung
-        zur Kenntnis nimmt bzw. akzeptiert und den Kauf durch die vorgesehene Schaltfläche verbindlich
-        abschließt. Die Anbieterin nimmt das Angebot durch Freischaltung und/oder Bestätigung
+        Nutzerin/der Nutzer auf der Preise-Seite die Bestellübersicht prüft, diese AGB sowie die
+        Widerrufsbelehrung akzeptiert, den vorzeitigen Beginn des digitalen Dienstes bestätigt und
+        den Kauf über die Schaltfläche „Zahlungspflichtig bestellen“ verbindlich anstößt. Die
+        Anbieterin nimmt das Angebot durch Freischaltung und/oder Bestätigung
         (z.&nbsp;B. E-Mail / Zahlungsbestätigung) an.
       </p>
       <p>
@@ -398,8 +446,9 @@ export function AgbPage() {
       </p>
       <p>
         (3) Abos verlängern sich automatisch um die gewählte Periode, wenn sie nicht rechtzeitig zum
-        Periodenende gekündigt werden. Die Kündigung ist über das Stripe-Kundenportal in den
-        App-Einstellungen („Abo verwalten“) oder in Textform an{' '}
+        Periodenende gekündigt werden. Die Kündigung ist ohne Login über{' '}
+        <Link to="/vertraege-kuendigen">Verträge hier kündigen</Link>, über das Stripe-Kundenportal
+        in den App-Einstellungen („Abo verwalten“) oder in Textform an{' '}
         <a href={`mailto:${PROVIDER.email}`}>{PROVIDER.email}</a> möglich. Das Recht zur
         außerordentlichen Kündigung bleibt unberührt.
       </p>
@@ -409,28 +458,13 @@ export function AgbPage() {
         anders ausgewiesen; bei Kontolöschung entfällt der Anspruch auf Restguthaben.
       </p>
 
-      <h2>§ 7 Freiwillige Mehrzahlung (Spendentopf)</h2>
-      <p>
-        (1) Im Checkout kann – soweit angeboten – zusätzlich zum Abo eine freiwillige Mehrzahlung
-        geleistet werden. Diese dient der Unterstützung des internen „Spendentopfs“ der Anbieterin
-        (vorrangig Finanzierung von Sozialzugängen; ein etwaiger Überschuss kann an ADHS-Forschung
-        gehen). Einzelheiten zur Selbstverpflichtung der Anbieterin sind intern dokumentiert und
-        werden bei Verkaufsfreigabe auch auf der Website erläutert.
-      </p>
-      <p>
-        (2) Die Mehrzahlung ist <strong>keine</strong> steuerbegünstigte Spende an die Nutzerin/den
-        Nutzer. Es wird keine Spendenbescheinigung ausgestellt. Die Mehrzahlung ist freiwillig und
-        begründet keinen Anspruch auf Gegenleistung über die vertraglich geschuldete App-Nutzung
-        hinaus und keinen Anspruch auf einen Sozialzugang.
-      </p>
-
-      <h2>§ 8 Widerruf</h2>
+      <h2>§ 7 Widerruf</h2>
       <p>
         Für Verbraucherinnen und Verbraucher gilt das gesetzliche Widerrufsrecht nach Maßgabe der
         Widerrufsbelehrung unter <Link to="/widerruf">/widerruf</Link>.
       </p>
 
-      <h2>§ 9 Haftung</h2>
+      <h2>§ 8 Haftung</h2>
       <p>
         (1) Die Anbieterin haftet unbeschränkt für Vorsatz und grobe Fahrlässigkeit sowie für Schäden
         aus der Verletzung von Leben, Körper oder Gesundheit.
@@ -442,7 +476,7 @@ export function AgbPage() {
         Produkthaftung) bleibt unberührt.
       </p>
 
-      <h2>§ 10 Änderungen</h2>
+      <h2>§ 9 Änderungen</h2>
       <p>
         Die Anbieterin kann diese AGB mit Wirkung für die Zukunft anpassen, soweit triftige Gründe
         (z.&nbsp;B. Gesetz, Rechtsprechung, Funktionserweiterung) vorliegen. Bei laufenden
@@ -450,7 +484,7 @@ export function AgbPage() {
         Hinweis auf Widerspruchsmöglichkeiten, soweit gesetzlich erforderlich.
       </p>
 
-      <h2>§ 11 Schlussbestimmungen</h2>
+      <h2>§ 10 Schlussbestimmungen</h2>
       <p>
         (1) Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts. Bei
         Verbrauchern mit Wohnsitz in einem anderen EU-Staat bleiben zwingende Verbraucherschutzvorschriften
@@ -499,12 +533,11 @@ export function WiderrufPage() {
         werden Ihnen wegen dieser Rückzahlung Entgelte berechnet.
       </p>
 
-      <h2>Geltung für Abos, KI-Pakete und Mehrzahlungen</h2>
+      <h2>Geltung für Abos und KI-Pakete</h2>
       <p>
         Dieses Widerrufsrecht gilt für entgeltliche Verträge über „{SITE.name}“ und „
-        {SCHUBLADE.name}“ — insbesondere Abos (Tagesanker, Schublade, Bundle), Einmalkäufe von
-        KI-Paketen sowie eine im selben Bestellvorgang geleistete freiwillige Mehrzahlung zugunsten
-        des Spendentopfs, soweit ein entgeltlicher Vertrag zustande gekommen ist.
+        {SCHUBLADE.name}“ — insbesondere Abos (Tagesanker, Schublade, Bundle) und Einmalkäufe von
+        KI-Paketen, soweit ein entgeltlicher Vertrag zustande gekommen ist.
       </p>
       <p>
         Solange kein entgeltlicher Vertrag geschlossen wurde (offene Beta ohne Checkout bzw. vor
@@ -543,8 +576,7 @@ export function WiderrufPage() {
           Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf
           der folgenden Waren (*)/die Erbringung der folgenden Dienstleistung (*)
           <br />
-          (z.&nbsp;B. {SITE.name}-/{SCHUBLADE.name}-Abo Monat/Jahr, Bundle, KI-Paket und ggf.
-          freiwillige Mehrzahlung Spendentopf)
+          (z.&nbsp;B. {SITE.name}-/{SCHUBLADE.name}-Abo Monat/Jahr, Bundle, KI-Paket)
         </p>
         <p>Bestellt am (*)/erhalten am (*)</p>
         <p>Name des/der Verbraucher(s)</p>

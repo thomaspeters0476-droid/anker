@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { loadPrefs, savePrefs } from '../storage'
 import { SyncSettings } from './SyncSettings'
+import { HealthDataConsent } from './HealthDataConsent'
 import type { SyncConflict } from '../sync'
 import { setAppLocale } from '../i18n'
 import {
@@ -138,6 +139,8 @@ export function ShellSettings({
             ))}
           </select>
         </label>
+
+        <HealthDataConsent />
 
         <details
           className="settings-section"
