@@ -43,7 +43,9 @@ test.describe('Marketing', () => {
   test('Rechtliches — Impressum und AGB erreichbar', async ({ page }) => {
     await page.goto('/impressum')
     await expect(page.getByRole('heading', { name: /Impressum/i })).toBeVisible()
-    await expect(page.getByRole('link', { name: /kontakt/i })).toBeVisible()
+    await expect(
+      page.getByRole('main').getByRole('link', { name: 'Kontaktformular' }),
+    ).toBeVisible()
     await page.goto('/agb')
     await expect(page.getByRole('heading', { name: /AGB|Allgemeine/i })).toBeVisible()
     await page.goto('/kontakt')

@@ -57,7 +57,7 @@ export function ImpressumPage() {
         E-Mail:{' '}
         <a href={`mailto:${PROVIDER.email}`}>{PROVIDER.email}</a>
         <br />
-        Kontaktformular: <Link to="/kontakt">/kontakt</Link>
+        <Link to="/kontakt">Kontaktformular</Link>
       </p>
 
       <h2>Umsatzsteuer</h2>
