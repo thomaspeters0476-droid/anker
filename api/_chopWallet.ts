@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import type { VercelRequest } from '@vercel/node'
+import { supabaseDbSchema } from './_supabaseSchema.js'
 
 export type ChopTier = 'tagesanker' | 'schublade' | 'bundle'
 
@@ -7,7 +8,9 @@ export function getAdminSupabase(): SupabaseClient | null {
   const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY
   if (!url || !key) return null
+  const schema = supabaseDbSchema()
   return createClient(url, key, {
+    db: { schema },
     auth: { autoRefreshToken: false, persistSession: false },
   })
 }
@@ -16,7 +19,9 @@ export function getAnonSupabase(): SupabaseClient | null {
   const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL
   const key = process.env.VITE_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY
   if (!url || !key) return null
+  const schema = supabaseDbSchema()
   return createClient(url, key, {
+    db: { schema },
     auth: { autoRefreshToken: false, persistSession: false },
   })
 }

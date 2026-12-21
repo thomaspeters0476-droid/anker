@@ -1,15 +1,17 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
-import { isSyncConfigured, syncEnv } from './config'
+import { isSyncConfigured, supabaseDbSchema, syncEnv } from './config'
 
 export { isSyncConfigured } from './config'
 
-let client: SupabaseClient | null = null
+let client: SupabaseClient<any, string, string> | null = null
 
-export function getSupabase(): SupabaseClient | null {
+export function getSupabase(): SupabaseClient<any, string, string> | null {
   if (!isSyncConfigured()) return null
   if (!client) {
     const { url, anonKey } = syncEnv()
+    const schema = supabaseDbSchema()
     client = createClient(url, anonKey, {
+      db: { schema },
       auth: {
         persistSession: true,
         autoRefreshToken: true,

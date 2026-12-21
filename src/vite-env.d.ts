@@ -4,6 +4,8 @@
 interface ImportMetaEnv {
   readonly VITE_SUPABASE_URL?: string
   readonly VITE_SUPABASE_ANON_KEY?: string
+  /** PostgREST schema (default public). Set to e.g. tagesanker when migrating projects. */
+  readonly VITE_SUPABASE_DB_SCHEMA?: string
   /** Capacitor-Build: anker | schublade — steuert Startroute */
   readonly VITE_NATIVE_PRODUCT?: 'anker' | 'schublade'
 }
