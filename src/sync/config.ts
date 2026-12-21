@@ -11,3 +11,8 @@ export function syncEnv() {
     anonKey: import.meta.env.VITE_SUPABASE_ANON_KEY?.trim() ?? '',
   }
 }
+
+/** PostgREST schema for table/RPC queries (default `public`). */
+export function supabaseDbSchema(): string {
+  return import.meta.env.VITE_SUPABASE_DB_SCHEMA?.trim() || 'public'
+}

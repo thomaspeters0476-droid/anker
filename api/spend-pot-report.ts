@@ -2,6 +2,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { applyCors } from './_cors.js'
 import { createClient } from '@supabase/supabase-js'
 import { secretsEqual } from './_timingSafe.js'
+import { supabaseDbSchema } from './_supabaseSchema.js'
 
 type LedgerRow = {
   source: string
@@ -16,7 +17,9 @@ function getAdminSupabase() {
   const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY
   if (!url || !key) return null
+  const schema = supabaseDbSchema()
   return createClient(url, key, {
+    db: { schema },
     auth: { autoRefreshToken: false, persistSession: false },
   })
 }

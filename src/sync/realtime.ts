@@ -1,4 +1,5 @@
 import { getSupabase } from './client'
+import { supabaseDbSchema } from './config'
 import { getSession } from './auth'
 
 export type RealtimeUnsub = () => void
@@ -36,7 +37,7 @@ export function subscribeUserState(
         'postgres_changes',
         {
           event: '*',
-          schema: 'public',
+          schema: supabaseDbSchema(),
           table: 'user_state',
           filter: `user_id=eq.${userId}`,
         },
