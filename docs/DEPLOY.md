@@ -1,18 +1,23 @@
 # Tagesanker — Deploy & Entwicklung
 
+**Stand:** Dezember 2026
+
 ---
 
 ## Lokal
 
 ```bash
 npm install
-npm run dev       # Vite Dev-Server (API /api/* nur mit vercel dev)
-npm run build     # tsc -b && vite build → dist/
-npm run preview   # Build lokal prüfen
-npm run lint      # oxlint
+npm run dev          # Vite Dev-Server (Port 5173) — keine Serverless-APIs
+npx vercel dev       # Vite + /api/* (braucht Env aus .env.local)
+npm run build        # tsc -b && vite build → dist/
+npm run preview      # Build lokal prüfen
+npm run lint         # oxlint
+npm run test         # Unit-Tests (tsx)
+npm run test:e2e     # Playwright (Build erforderlich)
 ```
 
-Ablauf-Mails lokal testen: `npx vercel dev` (braucht Env-Vars, siehe unten).
+Secrets nie committen — Vorlage: [`.env.example`](../.env.example).
 
 ---
 
@@ -33,73 +38,114 @@ Ausgabe: `docs/anker-onepager.pdf`
 ## Vercel
 
 - Projekt deployt aus dem GitHub-Repo (Branch `main`)
-- Build: Vite → `dist/`
-- Serverless: [`api/send-expired-sparks.ts`](../api/send-expired-sparks.ts)
-- [`vercel.json`](../vercel.json): Cache-Header für `sw.js`, Content-Type für Manifest
-- **Live (interim):** https://anker-dun.vercel.app
-- **Domains (gesichert):** `tagesanker.de`, `tagesanker.app`
+- Build: `npm run build` → `dist/`
+- Routen: [`vercel.json`](../vercel.json) (Rewrites für SPA + `/api/*`)
+- Nach Push auf `main` typischerweise automatisches Deployment
+- **Produktion:** `tagesanker.de` / `tagesanker.app` (gleiches Deployment)
 
-Nach Push auf `main` typischerweise automatisches Deployment.
+### Öffentliche Routen (Auszug)
 
-### Domains & Routen
+| Pfad | Inhalt |
+|------|--------|
+| `/` | Marketing-Landing |
+| `/blog`, `/blog/:slug` | Blog |
+| `/preise` | Preise, Trial-Checkout (gated), AGB-/Widerruf-Bestätigung |
+| `/die-schublade` | Schublade-Landing |
+| `/impressum`, `/datenschutz`, `/agb`, `/widerruf` | B2C-Rechtstexte |
+| `/kontakt` | Kontaktformular |
+| `/vertraege-kuendigen` | Kündigung ohne Login (E-Mail an Anbieterin) |
+| `/app`, `/app/*` | Tagesanker-PWA |
+| `/schublade`, `/schublade/*` | Schublade-App |
+| `/api/*` | Serverless-Funktionen (siehe unten) |
 
-1. Domains `tagesanker.de` / `tagesanker.app` an Vercel (**erledigt**)
-2. **Marketing:** `/` Landing, `/blog`, `/preise` (Platzhalter), Legal (`/impressum`, `/datenschutz`, `/agb`, `/widerruf`)
-3. **App (PWA):** `/app` — Manifest `start_url` / `scope` = `/app`
-4. Resend-Versanddomain: `tagesanker.de` (`RESEND_FROM=Tagesanker <noreply@tagesanker.de>`)
-5. Fallback-URLs: `anker-*.vercel.app` behalten
+PWA: `manifest.webmanifest` (Tagesanker), `manifest-schublade.webmanifest` (Schublade); `start_url` jeweils `/app` bzw. `/schublade`.
 
-### Env-Vars (Geistesblitz-Mail)
+### Serverless-APIs (`api/`)
 
-| Variable | Beispiel | Pflicht |
-|----------|----------|---------|
-| `RESEND_API_KEY` | `re_...` | ja für Mail |
-| `RESEND_FROM` | `Tagesanker <noreply@tagesanker.de>` | ja — Domain in Resend verifiziert |
-| `SUPABASE_URL` | wie `VITE_SUPABASE_URL` | ja für Sync-OTP (Server) |
-| `SUPABASE_SERVICE_ROLE_KEY` | service_role | ja für Sync-OTP (nur Server, nie im Client) |
+| Endpoint | Zweck |
+|----------|--------|
+| `POST /api/send-expired-sparks` | Geistesblitz-Ablauf-Mail (Resend) |
+| `POST /api/sync-request-otp` | Sync-OTP anfordern |
+| `POST /api/sync-verify-otp` | OTP prüfen, Supabase-Session |
+| `GET /api/entitlements` | Abo-Status (JWT) |
+| `POST /api/create-checkout-session` | Stripe-Abo-Checkout (gated) |
+| `POST /api/create-portal-session` | Stripe-Kundenportal |
+| `POST /api/create-chop-checkout` | KI-Häppchen-Paket kaufen (gated) |
+| `GET` / `POST /api/chop-credits` | KI-Kontingent |
+| `POST /api/chop-bites` | KI-Zerkleinerung (Azure OpenAI, Opt-in) |
+| `POST /api/stripe-webhook` | Stripe-Events → Entitlements, Spendentopf, KI-Wallet |
+| `GET /api/spend-pot-report` | Interner Spendentopf-Bericht (Token) |
+| `POST /api/contact-form` | Kontaktformular |
+| `POST /api/contract-cancel` | Vertragskündigung (öffentliches Formular) |
+| `POST /api/delete-account` | Kontolöschung (authentifiziert) |
 
-**Wenn Sync-Code fehlschlägt mit Domain-Hinweis:** In [Resend](https://resend.com) Domain `tagesanker.de` verifizieren und prüfen, dass `RESEND_API_KEY` zum **gleichen** Resend-Account gehört wie die Domain. Typischer API-Fehler: *API key is not authorized to send emails from tagesanker.de*.
-
-Ohne diese Vars: API liefert 503; abgelaufene Geistesblitze mit gesetzter E-Mail bleiben in der App (kein stilles Löschen).
-
-### Env-Vars (Geräte-Sync)
-
-| Variable | Beispiel | Pflicht |
-|----------|----------|---------|
-| `VITE_SUPABASE_URL` | `https://ueioxiffwfsgbmiowtew.supabase.co` | ja für Sync |
-| `VITE_SUPABASE_ANON_KEY` | `eyJ...` | ja für Sync |
-
-Ohne diese Vars: App läuft lokal weiter; Sync-UI zeigt „nicht konfiguriert“. Setup: [`supabase/README.md`](../supabase/README.md).
-
-### Env-Vars (Stripe — vorbereitet, Checkout öffentlich aus)
-
-Siehe [`STRIPE.md`](./STRIPE.md). Kurz: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_MONTHLY` / `_YEARLY`, **`STRIPE_CHECKOUT_ENABLED=false`** bis Preise live gehen. Optional `STRIPE_CHECKOUT_PREVIEW_TOKEN` für interne Tests.
-
-### Env-Vars (Schublade — KI-Häppchen)
-
-Gleiche Azure-OpenAI-Ressource wie Schwundbuch. API: `POST /api/chop-bites` (nur mit Opt-in in der App).
-
-| Variable | Beispiel | Pflicht |
-|----------|----------|---------|
-| `AZURE_OPENAI_ENDPOINT` | `https://….openai.azure.com` | ja für KI |
-| `AZURE_OPENAI_KEY` | Azure-Key | ja für KI |
-| `AZURE_OPENAI_DEPLOYMENT` | z. B. `gpt-5-mini` | ja für KI |
-| `AZURE_OPENAI_API_VERSION` | `2025-04-01-preview` | nein (Default wie Schwundbuch) |
-
-Ohne diese Vars: App und manuelles Schneiden laufen; Button „Mit KI vorschlagen“ meldet „nicht eingerichtet“. Lokal: `npx vercel dev` (reine Vite-API nicht). Secrets nicht committen.
-
-Siehe auch `.env.example`.
+`chop-bites`: `maxDuration` 30 s in `vercel.json`.
 
 ---
 
-## PWA-Hinweise Betrieb
+## Env-Vars
+
+Alle Namen und Kommentare: [`.env.example`](../.env.example). Übersicht:
+
+### Resend (Ablauf-Mail + OTP + öffentliche Formulare)
+
+| Variable | Pflicht | Hinweis |
+|----------|---------|---------|
+| `RESEND_API_KEY` | ja (Mail/Formulare) | Domain `tagesanker.de` im gleichen Resend-Account verifizieren |
+| `RESEND_FROM` | ja | z. B. `Tagesanker <noreply@tagesanker.de>` |
+
+Ohne Mail-Env: betroffene APIs liefern **503**; abgelaufene Geistesblitze mit gesetzter E-Mail werden in der App **nicht** still gelöscht.
+
+### Supabase (Client — Geräte-Sync)
+
+| Variable | Pflicht |
+|----------|---------|
+| `VITE_SUPABASE_URL` | ja für Sync |
+| `VITE_SUPABASE_ANON_KEY` | ja für Sync |
+| `VITE_SUPABASE_DB_SCHEMA` | nein (Default `public`) |
+
+Ohne Client-Env: App läuft local-first; Sync-UI „nicht konfiguriert“. Setup: [`supabase/README.md`](../supabase/README.md).
+
+### Supabase (Server)
+
+| Variable | Pflicht |
+|----------|---------|
+| `SUPABASE_URL` | ja für OTP, Stripe, Löschung |
+| `SUPABASE_SERVICE_ROLE_KEY` | ja — **nur Server**, nie im Client |
+| `SUPABASE_DB_SCHEMA` | nein (Default `public`; PostgREST-Schema) |
+| `SUPABASE_ANON_KEY` | optional — JWT-Verify, falls nicht aus `VITE_*` gelesen |
+
+### Stripe (Abo, KI-Pakete, Spendentopf)
+
+Siehe [`STRIPE.md`](./STRIPE.md). Wichtig:
+
+- `STRIPE_CHECKOUT_ENABLED=true` → öffentlicher Abo-Checkout **und** Paywall in `/app` + `/schublade`
+- `STRIPE_CHOP_PACKS_ENABLED=true` → KI-Pack-Checkout
+- Beta: beide typischerweise `false` — Apps gratis nutzbar, Preise-Seite zeigt Beträge
+
+Weitere: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, Price-IDs, `PUBLIC_SITE_URL`, optional `STRIPE_CHECKOUT_PREVIEW_TOKEN`, `SPEND_POT_REPORT_TOKEN`.
+
+### Azure OpenAI (Schublade — KI-Häppchen)
+
+| Variable | Pflicht |
+|----------|---------|
+| `AZURE_OPENAI_ENDPOINT` | ja für KI |
+| `AZURE_OPENAI_KEY` | ja |
+| `AZURE_OPENAI_DEPLOYMENT` | ja |
+| `AZURE_OPENAI_API_VERSION` | nein (Default in Code) |
+
+Ohne Azure: manuelles Schneiden in der Schublade funktioniert; „Mit KI vorschlagen“ meldet fehlende Konfiguration.
+
+---
+
+## PWA & Betrieb
 
 - Service Worker: `autoUpdate` (vite-plugin-pwa)
 - Nach Deploy ggf. hart neu laden / SW aktualisieren lassen
 - iOS: Install nur über Safari „Zum Home-Bildschirm“; Push eingeschränkt vs. Desktop/Android
-- Nach Domain-Umzug: PWA ggf. neu zum Home-Bildschirm legen (andere Origin)
+- Nach Domain-/Origin-Wechsel: PWA ggf. neu installieren
 
-Siehe auch Install-UI in der App (`PwaGuide`).
+Siehe Install-UI (`PwaGuide`) in der App.
 
 ---
 

@@ -3,7 +3,7 @@
 **Produkt:** Fokus-Web-App · Marke **Tagesanker** · Tagline **„Eine Sache. Realistisch. Zurückfinden.“**  
 **Domains:** [tagesanker.de](https://tagesanker.de) · [tagesanker.app](https://tagesanker.app) *(gesichert)*  
 **Live (interim):** [anker-dun.vercel.app](https://anker-dun.vercel.app)  
-**Stand:** Juli 2026 · **MVP / Testphase** (kostenlos, kein Login)
+**Stand:** Dezember 2026 · **Offene Beta** (ohne Paywall solange Checkout deaktiviert); **Verkauf vorbereitet** (Stripe, Sync optional)
 
 Dieses Dokument fasst Produkt, Haltung und Funktionen zusammen. Technik: [ARCHITEKTUR.md](./ARCHITEKTUR.md), [DATENMODELL.md](./DATENMODELL.md). Roadmap: [ANKER_ROADMAP.md](./ANKER_ROADMAP.md).
 
@@ -27,7 +27,7 @@ Dieses Dokument fasst Produkt, Haltung und Funktionen zusammen. Technik: [ARCHIT
 14. [PWA & Erinnerungen](#14-pwa--erinnerungen)
 15. [Einführung](#15-einführung)
 16. [Daten & Privatsphäre (kurz)](#16-daten--privatsphäre-kurz)
-17. [Bewusst nicht in Scope (Testphase)](#17-bewusst-nicht-in-scope-testphase)
+17. [Bewusst nicht in Scope](#17-bewusst-nicht-in-scope)
 18. [Verwandte Docs](#18-verwandte-docs)
 
 ---
@@ -80,7 +80,7 @@ Primär Erwachsene mit ADHS oder ähnlichen Mustern; nutzbar auch ohne Diagnose.
 | **Eine aktive Aufgabe** | Der Rest wartet absichtlich |
 | **Alltag zählt** | Stabilität vor „nur Produktivität“ |
 | **Entlasten, nicht bewerten** | Buddy-Sprache: warm / kurz / klar, ohne Schuld |
-| **Daten lokal** | Gerät = Datenort (Testphase ohne Cloud) |
+| **Local-first** | Gerät = Datenort; Sync optional (E2E-verschlüsselt) |
 
 ---
 
@@ -208,21 +208,21 @@ Erneut über „Einführung anzeigen“ (Einstellungen / Plan, falls sichtbar).
 
 ## 16. Daten & Privatsphäre (kurz)
 
-- Speicherung im **Browser** (`localStorage`) — kein Account in der Testphase
-- kein serverseitiges Nutzerprofil
-- Sync zwischen Geräten: geplant, noch nicht gebaut
+- **Standard:** Speicherung im **Browser** (`localStorage`) auf dem Gerät — kein Pflicht-Account.
+- **Optional Sync:** Anmeldung per E-Mail-OTP; Tagesstand, Schublade und Geistesblitze **clientseitig verschlüsselt** in Supabase; Medien in verschlüsseltem Storage.
+- **Abo:** Stripe speichert Zahlungs- und Vertragsdaten beim Anbieter; Freischaltung über Entitlements am Sync-Konto.
+- **Löschen:** Kontolöschung in den Sync-Einstellungen; Rechtstexte unter `/datenschutz`.
 
-Details: [DATENMODELL.md](./DATENMODELL.md).
+Details: [DATENMODELL.md](./DATENMODELL.md) · [`supabase/README.md`](../supabase/README.md).
 
 ---
 
-## 17. Bewusst nicht in Scope (Testphase)
+## 17. Bewusst nicht in Scope
 
-- kein Login / Cloud-Sync (noch)
-- kein App-Store-Build (Capacitor o. Ä. später möglich)
-- kein Abo / Paywall / Werbefrei-Argument in der UI (erst Verkaufsversion)
-- kein KI-Buddy-Backend — Texte in `buddy.ts`
+- kein werbefinanziertes Modell, kein Datenhandel (Abo-Story auf `/preise`)
+- kein KI-Buddy-Backend für Tagesanker — Buddy-Texte lokal in `buddy.ts` (Schubladen-KI separat, Opt-in)
 - keine Mood-/Produktivitäts-Historie, keine Scores
+- Paywall nur nach bewusstem Verkaufsstart (`STRIPE_CHECKOUT_ENABLED`), nicht heimlich in der Beta
 
 ---
 
@@ -230,6 +230,7 @@ Details: [DATENMODELL.md](./DATENMODELL.md).
 
 - Nutzer: [ANKER_ERSTE_SCHRITTE.md](./ANKER_ERSTE_SCHRITTE.md), [ANKER_HANDBUCH.md](./ANKER_HANDBUCH.md)
 - Planung: [ANKER_ROADMAP.md](./ANKER_ROADMAP.md)
-- Geplant: [SCHUBLADE.md](./SCHUBLADE.md) — Vorrat, Zerkleinerung, Runden *(Konzept, noch nicht in der App)*
+- Modul: [SCHUBLADE.md](./SCHUBLADE.md) — unter `/schublade`, eigenes Android-Paket
+- Abo: [STRIPE.md](./STRIPE.md) · Deploy: [CAPACITOR.md](./CAPACITOR.md)
 - Technik: [ARCHITEKTUR.md](./ARCHITEKTUR.md), [DATENMODELL.md](./DATENMODELL.md), [DEPLOY.md](./DEPLOY.md)
 - Marketing: [anker-onepager.pdf](./anker-onepager.pdf)

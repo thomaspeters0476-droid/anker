@@ -2,7 +2,7 @@
 
 **Modul:** Schublade (Job-Tresor & Denk-Werkstatt)  
 **Produkt:** Tagesanker  
-**Stand:** 31. Juli 2026 · **erste Basis in der App** (manuell; KI-Häppchen / Runden / Fristen-Phasen folgen)  
+**Stand:** Dezember 2026 · **Modul live** unter `/schublade` (Zerkleinerung manuell + KI, Runden, Fristen, Cap; Android: `android-schublade/`)  
 **Quelle / Feinkonzept-Rohfassung:** [`Wünsche/die schublade.docx`](./Wünsche/die%20schublade.docx)
 
 Verwandt: [ANKER_KONZEPT.md](./ANKER_KONZEPT.md) · [BUDDY.md](./BUDDY.md) · [ANKER_ROADMAP.md](./ANKER_ROADMAP.md) · [DATENMODELL.md](./DATENMODELL.md)
@@ -313,7 +313,7 @@ Optional später: zweite Domain (z. B. `schublade.…`) zeigt auf dasselbe Ver
 | **Bundle Beides** | **Günstiger als Summe** der Einzel-Abos — Anreiz für beide Module, ohne Schublade „umsonst“ mitzugeben. |
 
 Schublade ist das **größere Funktionspaket** → eigenständiger Preis, nicht nur Upsell-Schnäppchen ohne Wert.  
-Öffentliche Beträge / Paywall erst in der Verkaufsversion (Testphase gratis, Checkout gated).
+Preise öffentlich auf `/preise`; Paywall nur wenn `STRIPE_CHECKOUT_ENABLED=true` (Beta sonst gratis).
 
 ---
 
