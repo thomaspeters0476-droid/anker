@@ -3,7 +3,7 @@
 Alle Funktionen aus Nutzersicht. Schnellstart: [ANKER_ERSTE_SCHRITTE.md](./ANKER_ERSTE_SCHRITTE.md).
 
 **In der App:** Plan → Einstellungen → **Handbuch öffnen**  
-**Stand:** Juli 2026
+**Stand:** Dezember 2026
 
 > Die In-App-Version (`src/components/Handbook.tsx`) und dieses Dokument sollen inhaltlich übereinstimmen. Bei Änderungen beides anpassen.
 
@@ -19,6 +19,8 @@ Alle Funktionen aus Nutzersicht. Schnellstart: [ANKER_ERSTE_SCHRITTE.md](./ANKER
 6. [Geistesblitze](#6-geistesblitze)
 7. [Runterregeln (Notfall)](#7-runterregeln-notfall)
 8. [Daten auf dem Gerät](#8-daten-auf-dem-gerät)
+9. [Sync, Backup & Abo](#9-sync-backup--abo)
+10. [Die Schublade (Hinweis)](#10-die-schublade-hinweis)
 
 ---
 
@@ -138,6 +140,8 @@ Am unteren Rand des Plans (aufklappbar):
 | Weicher Freeze | an/aus; Away-Nudges aus/einmal/wiederholen |
 | Einführung-Button | auf der Oberfläche zeigen oder nur über Einstellungen |
 | PWA-Anleitung | Install-Hinweise |
+| **Sprache** | Deutsch / Englisch |
+| **Geräte-Sync** | OTP-Anmeldung, Sync-Passwort, manuell synchronisieren — siehe §9 |
 | **Handbuch** | dieses Handbuch in der App öffnen |
 
 ---
@@ -178,8 +182,38 @@ Oben rechts: Button **„Ruhe“** — immer erreichbar (außer Einführung). Ei
 
 ## 8. Daten auf dem Gerät
 
-- Alles lokal im Browser dieses Geräts
-- Anderer Browser / Cache leeren = Daten weg (bis Sync existiert)
-- Kein Account in der Testphase
+- **Local-first:** Plan, Fokus, Geistesblitze und Einstellungen liegen zuerst in `localStorage` dieses Browsers bzw. der installierten PWA.
+- Anderer Browser / Daten löschen ohne Sync = Stand weg — deshalb optional Sync oder Markdown-Backup (§9).
+- Ohne Anmeldung ist die App voll nutzbar (Beta ohne Paywall, solange kein Verkaufsschalter aktiv ist).
 
 Technik: [DATENMODELL.md](./DATENMODELL.md).
+
+---
+
+## 9. Sync, Backup & Abo
+
+Unter **Einstellungen → Sync**:
+
+| Thema | Nutzer |
+|-------|--------|
+| **Anmeldung** | E-Mail eingeben → Code per Mail → Supabase-Session |
+| **Sync-Passwort** | Verschlüsselt den Cloud-Stand; Recovery-Code sicher aufbewahren |
+| **Synchronisieren** | Manuell hoch-/runterladen; bei Konflikt Hinweis in den Einstellungen |
+| **Markdown-Backup** | Export/Import lesbarer Sicherung |
+| **Konto löschen** | Entfernt Cloud-Daten (irreversibel) |
+| **Abo verwalten** | Stripe-Kundenportal (Kündigung, Zahlungsmittel), sobald ein Abo existiert |
+
+**Abo & Trial:** Preise und Trial-Start auf [tagesanker.de/preise](https://tagesanker.de/preise) — Anmeldung in der App (Sync) vor Checkout nötig. In der offenen Beta ist keine Paywall aktiv, bis der Betrieb den Verkauf freischaltet.
+
+Kündigung ohne Portal: [Verträge kündigen](https://tagesanker.de/vertraege-kuendigen) auf der Website.
+
+Technik: [STRIPE.md](./STRIPE.md) · [DEPLOY.md](./DEPLOY.md).
+
+---
+
+## 10. Die Schublade (Hinweis)
+
+**Die Schublade** ist ein eigenes Modul für Vorrat, Zerkleinerung und Runden — nicht der Tagesplan selbst.
+
+- Web: [tagesanker.de/schublade](https://tagesanker.de/schublade)
+- Ausführlich: [SCHUBLADE.md](./SCHUBLADE.md) und Handbuch in der Schublade-App

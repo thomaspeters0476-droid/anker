@@ -1,8 +1,8 @@
 # Tagesanker — Spendentopf
 
-**Stand:** 30.07.2026  
-**Status:** interne Selbstverpflichtung / Konzept — noch **nicht** in Checkout oder Preise-UI live  
-**Preisanker (Ziel):** Tagesanker **3,49 €/Monat** · **34,90 €/Jahr** · Schublade **4,99 / 49,90** · Bundle **7,49 / 74,90** · 7 Tage Trial (mit Zahlungsmittel)
+**Stand:** Dezember 2026  
+**Status:** Ledger + Webhook in Produktion vorbereitet; **öffentlicher Jahresbericht** weiter manuell  
+**Preise (live auf `/preise`):** Tagesanker **3,49 €/Monat** · **34,90 €/Jahr** · Schublade **4,99 / 49,90** · Bundle **7,49 / 74,90** · 7 Tage Trial (mit Zahlungsmittel)
 
 ---
 

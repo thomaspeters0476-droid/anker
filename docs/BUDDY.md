@@ -1,6 +1,6 @@
 # Tagesanker — Buddy
 
-Lokale Texthilfe — **entlasten, nicht bewerten**. Keine KI in der Testphase.
+Lokale Texthilfe — **entlasten, nicht bewerten**. Kein KI-Buddy-Backend (Schubladen-KI ist separates Modul).
 
 Code: [`src/buddy.ts`](../src/buddy.ts)
 
@@ -65,7 +65,7 @@ Ableitung: `ctxFromDay(day, patch?)`.
 2. **Keine Scores / Streaks** in Buddy-Texten  
 3. Bei Mood **hard**: eher sanfter, Pausen ausdrücklich okay  
 4. Alltag und Arbeit wertschätzend; Feierabend freut Speicher frei, ohne Alltag zu entwerten  
-5. Verkaufs-/Abo-/Werbetexte **nicht** in Buddy-Copy (Testphase)
+5. Verkaufs-/Abo-/Werbetexte **nicht** in Buddy-Copy
 
 ---
 

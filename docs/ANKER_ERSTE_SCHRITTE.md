@@ -2,8 +2,8 @@
 
 Vom Öffnen bis zum ersten fokussierten Block.
 
+**App:** [tagesanker.de/app](https://tagesanker.de/app)  
 **Domains:** [tagesanker.de](https://tagesanker.de) · [tagesanker.app](https://tagesanker.app)  
-**Live (interim):** [anker-dun.vercel.app](https://anker-dun.vercel.app)  
 **Ausführlich:** [ANKER_HANDBUCH.md](./ANKER_HANDBUCH.md) · **Konzept:** [ANKER_KONZEPT.md](./ANKER_KONZEPT.md)
 
 ---

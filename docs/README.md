@@ -8,10 +8,10 @@ Bei neuen Features: passende Spec hier pflegen und [`CHANGELOG.md`](./CHANGELOG.
 | **Marke** | **Tagesanker** (UI, PWA, Mails) |
 | **Domains** | [tagesanker.de](https://tagesanker.de) · [tagesanker.app](https://tagesanker.app) |
 | **App** | https://tagesanker.de/app |
-| **Live (interim)** | https://anker-dun.vercel.app |
+| **Schublade** | https://tagesanker.de/schublade |
 | **Repo** | https://github.com/thomaspeters0476-droid/anker |
-| **Status** | MVP / Testphase — kostenlos, kein Abo in der App; Marketing-Site live |
-| **Stand** | Juli 2026 |
+| **Status** | **Offene Beta** (nutzbar ohne Paywall); **Verkauf vorbereitet** (Stripe, Preise-UI, Paywall per Env-Flag) |
+| **Stand** | Dezember 2026 |
 
 Dateinamen mit Präfix `ANKER_` bleiben vorerst (Repo-Historie); Inhalt spricht von **Tagesanker**.
 
@@ -22,10 +22,10 @@ Dateinamen mit Präfix `ANKER_` bleiben vorerst (Repo-Historie); Inhalt spricht 
 | Dokument | Inhalt |
 |----------|--------|
 | [ANKER_KONZEPT.md](./ANKER_KONZEPT.md) | Zweck, Haltung, Features, Abgrenzung, Scope |
-| [ANKER_ROADMAP.md](./ANKER_ROADMAP.md) | Jetzt / als Nächstes / später (Sync, Verkaufsversion) |
+| [ANKER_ROADMAP.md](./ANKER_ROADMAP.md) | Erledigt / jetzt / als Nächstes |
+| [SCHUBLADE.md](./SCHUBLADE.md) | Modul Schublade: Zerkleinerung, Runden, KI, Store-Modell |
 | [SPENDENTOPF.md](./SPENDENTOPF.md) | 5 % Brutto + Mehrzahlung → Sozialzugänge; Jahresüberschuss → ADHS-Forschung |
-| [STRIPE.md](./STRIPE.md) | Stripe-Vorbereitung (Checkout gated, keine öffentlichen Preise) |
-| [SCHUBLADE.md](./SCHUBLADE.md) | Modul Schublade: Zerkleinerung, Runden, Produkt-/Store-Modell (einzeln & zusammen) |
+| [STRIPE.md](./STRIPE.md) | Checkout, Portal, Paywall-Flag, KI-Pakete, Webhook, Env |
 | [anker-onepager.pdf](./anker-onepager.pdf) | Ein-Seiten-Überblick (Marketing) · Quelle: [anker-onepager.html](./anker-onepager.html) |
 
 ## Nutzer
@@ -39,12 +39,13 @@ Dateinamen mit Präfix `ANKER_` bleiben vorerst (Repo-Historie); Inhalt spricht 
 
 | Dokument | Inhalt |
 |----------|--------|
-| [ARCHITEKTUR.md](./ARCHITEKTUR.md) | Screens, Module, Ablauf |
-| [DATENMODELL.md](./DATENMODELL.md) | DayState, Prefs, localStorage, Retention |
+| [ARCHITEKTUR.md](./ARCHITEKTUR.md) | Routing, Screens, Module, Sync, Billing |
+| [DATENMODELL.md](./DATENMODELL.md) | DayState, Prefs, localStorage, Schublade, Sync |
 | [BUDDY.md](./BUDDY.md) | Ton, Kontext (`BuddyCtx`), Regeln |
-| [DEPLOY.md](./DEPLOY.md) | Lokal, Vercel, PWA, Domains, One-Pager-Skript |
-| [CAPACITOR.md](./CAPACITOR.md) | Store-Apps (Android jetzt, iOS später) — auch für andere Projekte |
+| [DEPLOY.md](./DEPLOY.md) | Lokal, Vercel, APIs, Env-Vars, PWA, Domains |
+| [CAPACITOR.md](./CAPACITOR.md) | Android-Apps (Tagesanker + Schublade), Play Store |
 | [CHANGELOG.md](./CHANGELOG.md) | Release-Historie |
+| [supabase/README.md](../supabase/README.md) | Sync-Projekt, Migrationen, E-Mail-Vorlagen |
 
 ---
 
@@ -52,8 +53,10 @@ Dateinamen mit Präfix `ANKER_` bleiben vorerst (Repo-Historie); Inhalt spricht 
 
 1. Root-[`README.md`](../README.md) lesen  
 2. [`ARCHITEKTUR.md`](./ARCHITEKTUR.md) + [`DATENMODELL.md`](./DATENMODELL.md)  
-3. Lokal: siehe [`DEPLOY.md`](./DEPLOY.md)
+3. Lokal: [`DEPLOY.md`](./DEPLOY.md) · Env-Vorlage: [`.env.example`](../.env.example)
 
-## Später ergänzen (wenn nötig)
+## Rechtliches (öffentlich auf der Site)
 
-Neue Themen als eigene Dateien in `docs/`, Index hier verlinken — z. B. `ANKER_SYNC.md`, `ANKER_ABO.md`, `DATENSCHUTZ.md`, `SECURITY.md`.
+Impressum, Datenschutz, AGB und Widerruf unter `/impressum`, `/datenschutz`, `/agb`, `/widerruf`.  
+Vertragskündigung (§ 312k BGB): `/vertraege-kuendigen` → API `POST /api/contract-cancel`.  
+Kontaktformular: `/kontakt`.
