@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react'
 import { StrictMode, Suspense, lazy, useEffect, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
@@ -147,6 +148,7 @@ const AppRouter = isNativeApp() ? HashRouter : BrowserRouter
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
+    <Analytics />
     <AppRouter>
       <ScrollToTop />
       <ProductShellMeta />
