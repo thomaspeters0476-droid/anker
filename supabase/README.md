@@ -26,6 +26,6 @@ Projekt-URL: `https://ueioxiffwfsgbmiowtew.supabase.co`
 - **Subject:** `Tagesanker: Anmeldung Geräte-Sync — Code {{ .Token }}`
 - **Body:** Inhalt von [`email-templates/magic_link.html`](./email-templates/magic_link.html)
 
-Optional später: Custom SMTP (Resend) mit Absender `Tagesanker <noreply@tagesanker.de>`, damit auch der Absender klar ist.
+Optional später: Custom SMTP (Resend oder [Lettermint](https://lettermint.co/docs)) mit Absender `Tagesanker <noreply@tagesanker.de>`, damit auch der Absender klar ist. **Hinweis:** Der produktive Geräte-Sync-OTP in dieser App wird über die Vercel-API ([`api/sync-request-otp.ts`](../api/sync-request-otp.ts)) mit `EMAIL_PROVIDER` (Resend oder Lettermint) versendet — nicht über den Supabase-Auth-Mailer. Supabase-SMTP betrifft nur Auth-Vorlagen, falls Supabase-Auth-Mail genutzt wird.
 
 Env: siehe `.env.example`.

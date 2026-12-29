@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { transactionalMailProviderShortLabel } from '../marketing/mailProvider'
 import { getSyncSnapshot, hasMeaningfulLocalData } from '../storage'
 import { useOnline } from '../online'
 import {
@@ -181,7 +182,11 @@ export function SyncSettings({
     if (res.ok) {
       writePendingEmail(draft.trim().toLowerCase())
       setOtp('')
-      onNotice?.(t('sync.noticeCodeSent'))
+      onNotice?.(
+        t('sync.noticeCodeSent', {
+          provider: transactionalMailProviderShortLabel(),
+        }),
+      )
     } else {
       onNotice?.(res.message)
     }

@@ -88,7 +88,7 @@ export async function signInWithMagicLink(
   }
 }
 
-/** 6-digit code from Tagesanker Resend mail */
+/** 6-digit code from Tagesanker transactional mail (Resend or Lettermint per EMAIL_PROVIDER) */
 export async function verifySyncOtp(
   email: string,
   token: string,
