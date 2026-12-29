@@ -1,6 +1,11 @@
 import type { VercelRequest } from '@vercel/node'
-import { Resend } from 'resend'
 import { consumeRateBucket } from './_chopWallet.js'
+import {
+  emailFromAddress,
+  isTransactionalMailConfigured,
+  sendTransactionalEmail,
+  transactionalMailCredentialsMissing,
+} from './_emailProvider.js'
 import { clientIp } from './_syncOtp.js'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -32,7 +37,7 @@ export function honeypotTripped(body: Record<string, unknown> | undefined): bool
   return trap.length > 0
 }
 
-export type MailEnvMissing = 'RESEND_API_KEY' | 'CONTACT_FORM_TO'
+export type MailEnvMissing = 'RESEND_API_KEY' | 'BREVO_API_KEY' | 'CONTACT_FORM_TO'
 
 export function contactFormRecipient(): string | null {
   const to =
@@ -42,13 +47,13 @@ export function contactFormRecipient(): string | null {
   return to || null
 }
 
+/** @deprecated Use emailFromAddress from ./_emailProvider.js */
 export function resendFromAddress(): string {
-  return process.env.RESEND_FROM || 'Tagesanker <noreply@tagesanker.de>'
+  return emailFromAddress()
 }
 
 export function mailEnvReady(): { ok: true } | { ok: false; missing: MailEnvMissing[] } {
-  const missing: MailEnvMissing[] = []
-  if (!process.env.RESEND_API_KEY?.trim()) missing.push('RESEND_API_KEY')
+  const missing: MailEnvMissing[] = [...transactionalMailCredentialsMissing()]
   if (!contactFormRecipient()) missing.push('CONTACT_FORM_TO')
   if (missing.length) return { ok: false, missing }
   return { ok: true }
@@ -73,21 +78,20 @@ export async function sendPublicFormMail(opts: {
   text: string
   replyTo?: string
 }): Promise<{ ok: true } | { ok: false; error: string }> {
-  const apiKey = process.env.RESEND_API_KEY?.trim()
-  if (!apiKey) {
-    return { ok: false, error: 'RESEND_API_KEY' }
+  if (!isTransactionalMailConfigured()) {
+    const missing = transactionalMailCredentialsMissing()
+    return { ok: false, error: missing[0] ?? 'mail_not_configured' }
   }
-  const resend = new Resend(apiKey)
-  const { error } = await resend.emails.send({
+  const sent = await sendTransactionalEmail({
     from: opts.from,
     to: opts.to,
-    replyTo: opts.replyTo,
     subject: opts.subject,
     text: opts.text,
+    replyTo: opts.replyTo,
   })
-  if (error) {
-    console.error('public-form-mail', error.message)
-    return { ok: false, error: 'send_failed' }
+  if (!sent.ok) {
+    if (sent.detail) console.error('public-form-mail', sent.detail)
+    return { ok: false, error: sent.error === 'send_failed' ? 'send_failed' : sent.error }
   }
   return { ok: true }
 }

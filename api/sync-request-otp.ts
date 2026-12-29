@@ -2,7 +2,11 @@ import { randomInt } from 'node:crypto'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { applyCors } from './_cors.js'
 import { createClient } from '@supabase/supabase-js'
-import { Resend } from 'resend'
+import {
+  emailFromAddress,
+  isTransactionalMailConfigured,
+  sendTransactionalEmail,
+} from './_emailProvider.js'
 import {
   allowOtpSend,
   clientIp,
@@ -51,10 +55,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(429).json({ ok: false, error: 'rate_limited' })
   }
 
-  const resendKey = process.env.RESEND_API_KEY
-  const from = process.env.RESEND_FROM || 'Tagesanker <noreply@tagesanker.de>'
+  const from = emailFromAddress()
   const sb = adminClient()
-  if (!resendKey || !sb) {
+  if (!isTransactionalMailConfigured() || !sb) {
     return res.status(503).json({ ok: false, error: 'sync_otp_not_configured' })
   }
 
@@ -105,8 +108,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           text: `Tagesanker Sync-Code: ${code}\n\nIn der App unter Einstellungen → Geräte-Sync eintippen. Gültig ca. 10 Minuten.`,
         }
 
-  const resend = new Resend(resendKey)
-  const { error: mailError } = await resend.emails.send({
+  const mailResult = await sendTransactionalEmail({
     from,
     to: email,
     subject: copy.subject,
@@ -120,8 +122,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     text: copy.text,
   })
 
-  if (mailError) {
-    const raw = String(mailError.message || mailError.name || 'mail_failed')
+  if (!mailResult.ok) {
+    const raw = String(mailResult.detail || mailResult.error || 'mail_failed')
     const lower = raw.toLowerCase()
     let errCode = 'mail_failed'
     if (
