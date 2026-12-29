@@ -537,7 +537,7 @@
     "noticeNeedEmailFirst": "Bitte zuerst deine E-Mail-Adresse eintragen (nicht den Code).",
     "noticeNeedEmailForOtp": "Oben noch die E-Mail eintragen (dieselbe Adresse wie in der Mail) — der Code allein reicht nicht.",
     "noticeOtpLength": "Der Code braucht genau 6 Ziffern.",
-    "noticeCodeSent": "Mail von Tagesanker (Resend) unterwegs — Betreff mit Sync-Code. Nur die 6 Ziffern hier eintippen.",
+    "noticeCodeSent": "Mail von Tagesanker ({{provider}}) unterwegs — Betreff mit Sync-Code. Nur die 6 Ziffern hier eintippen.",
     "noticeSignedIn": "Angemeldet — Geräte werden abgeglichen.",
     "noticeSignedOut": "Abgemeldet. Daten bleiben auf diesem Gerät; Sync pausiert.",
     "explain": {

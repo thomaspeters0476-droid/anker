@@ -87,14 +87,25 @@ PWA: `manifest.webmanifest` (Tagesanker), `manifest-schublade.webmanifest` (Schu
 
 Alle Namen und Kommentare: [`.env.example`](../.env.example). Übersicht:
 
-### Resend (Ablauf-Mail + OTP + öffentliche Formulare)
+### E-Mail (Resend Standard · optional Lettermint)
+
+Umschaltung nur über `EMAIL_PROVIDER=lettermint`. Allein `LETTERMINT_API_KEY` aktiviert Lettermint **nicht**.
 
 | Variable | Pflicht | Hinweis |
 |----------|---------|---------|
-| `RESEND_API_KEY` | ja (Mail/Formulare) | Domain `tagesanker.de` im gleichen Resend-Account verifizieren |
-| `RESEND_FROM` | ja | z. B. `Tagesanker <noreply@tagesanker.de>` |
+| `RESEND_API_KEY` | ja (wenn `EMAIL_PROVIDER` fehlt oder `resend`) | Domain `tagesanker.de` im Resend-Account verifizieren |
+| `RESEND_FROM` | ja (Absender) | z. B. `Tagesanker <noreply@tagesanker.de>` — gilt auch im Lettermint-Modus, sofern `LETTERMINT_FROM` leer |
+| `RESEND_REPLY_TO` | nein | Reply-To (optional; im Lettermint-Modus übersteuerbar mit `LETTERMINT_REPLY_TO`) |
+| `EMAIL_PROVIDER` | nein | `lettermint` = Lettermint REST (`POST https://api.lettermint.co/v1/send`); sonst Resend |
+| `LETTERMINT_API_KEY` | ja (wenn `EMAIL_PROVIDER=lettermint`) | **Projekt-Token** `lm_…` (nicht Team-Token `lm_team_…`) |
+| `LETTERMINT_ROUTE` | nein | Default `outgoing` (transaktional) |
+| `LETTERMINT_FROM` / `LETTERMINT_REPLY_TO` | nein | optionale Absender-/Reply-To-Overrides |
+| `VITE_EMAIL_PROVIDER` | nein | `lettermint` spiegelt `EMAIL_PROVIDER` für Datenschutz/UI im Frontend-Build |
+| `CONTACT_FORM_TO` | nein | Empfänger Kontakt/Kündigung (Default `info@tagesanker.de`) |
 
-Ohne Mail-Env: betroffene APIs liefern **503**; abgelaufene Geistesblitze mit gesetzter E-Mail werden in der App **nicht** still gelöscht.
+Lettermint-Mails senden immer mit deaktiviertem Öffnungs-/Klick-Tracking (`settings.track_opens/clicks: false`).
+
+Ohne passende Mail-Env: betroffene APIs liefern **503** (Fehler wird geloggt); abgelaufene Geistesblitze mit gesetzter E-Mail werden in der App **nicht** still gelöscht.
 
 ### Supabase (Client — Geräte-Sync)
 

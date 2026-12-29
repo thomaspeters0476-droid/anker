@@ -537,7 +537,7 @@
     "noticeNeedEmailFirst": "Please enter your email address first (not the code).",
     "noticeNeedEmailForOtp": "Still enter the email above (same address as in the mail) — the code alone isn’t enough.",
     "noticeOtpLength": "The code needs exactly 6 digits.",
-    "noticeCodeSent": "Email from Tagesanker (Resend) on the way — subject with sync code. Type only the 6 digits here.",
+    "noticeCodeSent": "Email from Tagesanker ({{provider}}) on the way — subject with sync code. Type only the 6 digits here.",
     "noticeSignedIn": "Signed in — devices will sync.",
     "noticeSignedOut": "Signed out. Data stays on this device; sync paused.",
     "explain": {

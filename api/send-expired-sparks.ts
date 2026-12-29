@@ -1,6 +1,10 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { applyCors } from './_cors.js'
-import { Resend } from 'resend'
+import {
+  emailFromAddress,
+  isTransactionalMailConfigured,
+  sendTransactionalEmail,
+} from './_emailProvider.js'
 import {
   consumeRateBucket,
   userIdFromAuthHeader,
@@ -100,14 +104,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(429).json({ ok: false, error: 'rate_limited' })
   }
 
-  const apiKey = process.env.RESEND_API_KEY
-  const from = process.env.RESEND_FROM || process.env.ANKER_RESEND_FROM
-  if (!apiKey || !from) {
+  if (!isTransactionalMailConfigured()) {
     return res.status(503).json({
       ok: false,
       error: 'mail_not_configured',
     })
   }
+  const from = emailFromAddress()
 
   let body: Body
   try {
@@ -187,21 +190,19 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   lines.push('—')
   lines.push(copy.footer)
 
-  const resend = new Resend(apiKey)
-  const { error } = await resend.emails.send({
+  const sparkKey = sparks.map((s) => s.id).sort().join(',')
+  const mailResult = await sendTransactionalEmail({
     from,
     to: email,
     subject: copy.subject,
     text: lines.join('\n'),
-    attachments: attachments.map((a) => ({
-      filename: a.filename,
-      content: a.content,
-      contentType: a.contentType,
-    })),
+    attachments,
+    idempotencyKey: `expired-sparks:${userId}:${sparkKey}`.slice(0, 255),
+    tags: [{ name: 'kind', value: 'expired_sparks' }],
   })
 
-  if (error) {
-    console.error('resend error', error)
+  if (!mailResult.ok) {
+    console.error('send-expired-sparks mail', mailResult.detail ?? mailResult.error)
     return res.status(502).json({ ok: false, error: 'send_failed' })
   }
 

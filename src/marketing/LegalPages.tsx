@@ -1,6 +1,10 @@
 import { useEffect, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { PROVIDER, SCHUBLADE, setPageMeta, SITE } from './site'
+import {
+  TransactionalMailProviderName,
+  TransactionalMailRecipientListItem,
+} from './TransactionalMailLegal'
 
 function LegalShell({
   title,
@@ -137,7 +141,8 @@ export function DatenschutzPage() {
       <p>
         Wenn Sie den Geräte-Sync aktivieren, melden Sie sich per E-Mail-Code an und legen ein
         Sync-Passwort fest. Für den Login-Code werden E-Mail-Adresse und der Code über unseren
-        Mail-Dienstleister zugestellt. Tagesstand, Schublade, Einstellungen und Geistesblitze werden{' '}
+        Mail-Dienstleister (<TransactionalMailProviderName />) zugestellt. Tagesstand, Schublade,
+        Einstellungen und Geistesblitze werden{' '}
         <strong>auf Ihrem Gerät Ende-zu-Ende verschlüsselt</strong> und erst dann an unseren
         Sync-Dienst (Supabase) übertragen. Wir (Tagesanker) können den Inhalt nicht mitlesen — nur
         Ciphertext liegt in der Cloud. Geistesblitz-Medien werden einzeln verschlüsselt gespeichert
@@ -156,7 +161,8 @@ export function DatenschutzPage() {
       <p>
         Wenn Sie in der App eine E-Mail-Adresse hinterlegen und den Versand ablaufender Geistesblitze
         nutzen, übermitteln wir die angegebene Adresse sowie die zu sichernden Inhalte an unseren
-        E-Mail-Dienstleister, damit die Nachricht zugestellt werden kann. Rechtsgrundlage:
+        E-Mail-Dienstleister (<TransactionalMailProviderName />), damit die Nachricht zugestellt
+        werden kann. Rechtsgrundlage:
         Einwilligung bzw. Vertragserfüllung auf Ihre Anforderung (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a
         bzw. lit.&nbsp;b DSGVO).
       </p>
@@ -166,7 +172,8 @@ export function DatenschutzPage() {
         Über <Link to="/kontakt">/kontakt</Link> können Sie Name, E-Mail-Adresse und Nachricht
         übermitteln. Wir nutzen diese Daten nur zur Bearbeitung Ihrer Anfrage und speichern sie nicht
         dauerhaft in einer eigenen Kontaktdatenbank; die Zustellung läuft über unseren
-        E-Mail-Dienstleister (<strong>Resend</strong>). Rechtsgrundlage: Vertragserfüllung bzw.
+        E-Mail-Dienstleister (<TransactionalMailProviderName />). Rechtsgrundlage: Vertragserfüllung
+        bzw.
         vorvertragliche Maßnahmen und berechtigtes Interesse an der Bearbeitung von Anfragen
         (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b bzw. lit.&nbsp;f DSGVO).
       </p>
@@ -237,10 +244,7 @@ export function DatenschutzPage() {
           <strong>Vercel Inc.</strong> — Hosting der Website und API (Verarbeitung u.&nbsp;a. in der
           EU, u.&nbsp;a. Frankfurt), soweit technisch für die Auslieferung erforderlich.
         </li>
-        <li>
-          <strong>Resend</strong> — Versand von E-Mails (Sync-Code, optionale Geistesblitz-Mails),
-          nur soweit die jeweilige Funktion genutzt wird.
-        </li>
+        <TransactionalMailRecipientListItem />
         <li>
           <strong>Supabase</strong> — Authentifizierung, verschlüsselter Sync-Stand sowie
           abrechnungsbezogene Stammdaten (Abo-Status, KI-Guthaben), soweit Sie Sync bzw. Kauf-/KI-
